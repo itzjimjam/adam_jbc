@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="theme-color" content="#0a0a0a" />
+    <title>Adam Game Companion</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="background-glow glow-one"></div>
+    <div class="background-glow glow-two"></div>
+
+    <main class="app-shell">
+      <header class="topbar">
+        <div class="brand">
+          <div class="brand-mark">A</div>
+          <div>
+            <p class="eyebrow">Playful card companion</p>
+            <h1>Adam Game Companion</h1>
+          </div>
+        </div>
+        <div class="chip">4-pack draft • turn-by-turn reveals</div>
+      </header>
+
+      <section class="hero-card">
+        <div class="hero-copy">
+          <span class="pill">Card drafting</span>
+          <h2>Roll cards for each player.</h2>
+          <p>Choose packs, take turns, and reveal cards one by one.</p>
+        </div>
+
+        <div class="hero-preview">
+          <div class="preview-card">
+            <p class="preview-kicker">Current turn</p>
+            <div id="active-player-banner" class="active-player-banner">Player 1 is selecting packs</div>
+            <p class="preview-copy">The active player is always visible so the table can follow the flow without confusion.</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="workspace-grid">
+        <div class="main-panel">
+          <div id="status-bar" class="status-bar" aria-live="polite">
+            <span class="status-dot"></span>
+            <span id="import-status" class="status-text">Ready to roll.</span>
+          </div>
+
+          <section id="player-screen" class="screen active-screen">
+            <section class="panel">
+              <div class="panel-header">
+                <h2>How many players?</h2>
+                <span id="player-count-pill" class="pill">2 players</span>
+              </div>
+              <div id="player-count-selector" class="player-grid"></div>
+            </section>
+
+            <section class="panel actions-panel">
+              <button id="confirm-button" class="primary-btn">Confirm</button>
+            </section>
+          </section>
+
+          <section id="pack-screen" class="screen">
+            <section class="panel">
+              <div class="panel-header">
+                <h2>Choose 4 packs</h2>
+                <span id="selection-count" class="pill">0 / 4 selected</span>
+              </div>
+              <div id="pack-list" class="pack-grid"></div>
+            </section>
+
+            <section class="panel actions-panel">
+              <button id="next-button" class="primary-btn">Next</button>
+              <button id="reset-button" class="secondary-btn">Clear selection</button>
+            </section>
+          </section>
+
+          <section id="roll-screen" class="screen">
+            <section class="panel">
+              <div class="panel-header">
+                <h2>Roll your cards</h2>
+                <button id="back-button" class="secondary-btn">Back</button>
+              </div>
+              <div id="results" class="result-list">
+                <p class="empty-state">Choose four packs and roll to start.</p>
+              </div>
+            </section>
+
+            <section class="panel actions-panel">
+              <button id="draw-button" class="primary-btn">Roll first card</button>
+              <button id="reset-rolls-button" class="secondary-btn">Reset rolls</button>
+              <button id="start-battle-button" class="primary-btn" style="display:none">Start battle</button>
+            </section>
+          </section>
+
+          <section id="turn-screen" class="screen">
+            <section class="panel turn-panel">
+              <div class="panel-header">
+                <h2>Next player ready?</h2>
+              </div>
+              <p id="turn-player-label" class="turn-title">Player 2 is up</p>
+              <p class="subtitle">Tap below to start the next player’s turn and keep rolling.</p>
+              <button id="start-next-player-button" class="primary-btn">Start next player's rolls</button>
+            </section>
+          </section>
+
+          <section id="battle-screen" class="screen">
+            <section class="panel">
+              <div class="panel-header">
+                <h2>Battle</h2>
+                <span id="battle-vs-badge" class="pill">Player 1 vs Player 2</span>
+              </div>
+              <div id="battle-grid" class="battle-grid"></div>
+              <div id="battle-controls" class="battle-controls"></div>
+              <div id="battle-queue" class="battle-queue"></div>
+              <div id="battle-log" class="result-list battle-log"></div>
+            </section>
+
+            <section class="panel actions-panel">
+              <button class="secondary-btn" type="button" data-action="reset-battle">Exit battle</button>
+            </section>
+          </section>
+        </div>
+
+        <aside class="info-panel">
+          <section class="info-card">
+            <h3>How the flow works</h3>
+            <ol class="steps">
+              <li><span>01</span> Pick how many players are joining.</li>
+              <li><span>02</span> Choose 4 packs for each player in turn.</li>
+              <li><span>03</span> Reveal one card at a time with a calm handoff.</li>
+            </ol>
+          </section>
+
+          <section class="info-card accent-card">
+            <h3>Why it feels smoother</h3>
+            <p class="preview-copy">
+              Clear steps, a dedicated current-player banner, and a bright, airy layout keep the session moving without clutter.
+            </p>
+          </section>
+        </aside>
+      </section>
+    </main>
+
+    <script src="app.js"></script>
+  </body>
+</html>
